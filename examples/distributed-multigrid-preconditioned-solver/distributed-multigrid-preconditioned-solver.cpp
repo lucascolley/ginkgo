@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2017 - 2025 The Ginkgo authors
+// SPDX-FileCopyrightText: 2017 - 2026 The Ginkgo authors
 //
 // SPDX-License-Identifier: BSD-3-Clause
 
@@ -6,6 +6,8 @@
 
 // This is the main ginkgo header file.
 #include <ginkgo/ginkgo.hpp>
+
+#include "ginkgo/core/multigrid/uniform_coarsening.hpp"
 
 // Add the C++ iostream header to output information to the console.
 #include <iostream>
@@ -62,6 +64,7 @@ int main(int argc, char* argv[])
     // same type as the non-distributed case.
     using mg = gko::solver::Multigrid;
     using pgm = gko::multigrid::Pgm<ValueType, LocalIndexType>;
+    using uc = gko::multigrid::UniformCoarsening<ValueType, LocalIndexType>;
 
     // Create an MPI communicator get the rank of the calling process.
     const auto comm = gko::experimental::mpi::communicator(MPI_COMM_WORLD);
@@ -211,7 +214,8 @@ int main(int argc, char* argv[])
     // as coarse solver
     auto mg_factory = gko::share(
         mg::build()
-            .with_mg_level(pgm::build().with_deterministic(true))
+            .with_mg_level(uc::build().with_enforce_connectedness(true))
+            //.with_mg_level(pgm::build().with_deterministic(true))
             .with_pre_smoother(smoother_factory)
             .with_coarsest_solver(coarsest_factory)
             .with_criteria(gko::stop::Iteration::build().with_max_iters(1u))

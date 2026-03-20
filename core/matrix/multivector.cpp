@@ -74,7 +74,7 @@ std::unique_ptr<MultiVector> MultiVector::make_complex() const
 
 void MultiVector::make_complex(ptr_param<MultiVector> result) const
 {
-    this->make_complex_impl(result.get());
+    this->make_complex_generic_impl(result.get());
 }
 
 
@@ -86,7 +86,7 @@ std::unique_ptr<MultiVector> MultiVector::get_real() const
 
 void MultiVector::get_real(ptr_param<MultiVector> result) const
 {
-    this->get_real_impl(result.get());
+    this->get_real_generic_impl(result.get());
 }
 
 
@@ -98,7 +98,7 @@ std::unique_ptr<MultiVector> MultiVector::get_imag() const
 
 void MultiVector::get_imag(ptr_param<MultiVector> result) const
 {
-    this->get_imag_impl(result.get());
+    this->get_imag_generic_impl(result.get());
 }
 
 

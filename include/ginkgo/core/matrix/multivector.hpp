@@ -192,17 +192,17 @@ protected:
     [[nodiscard]] virtual std::unique_ptr<MultiVector>
     make_complex_generic_impl() const = 0;
 
-    virtual void make_complex_impl(MultiVector* result) const = 0;
+    virtual void make_complex_generic_impl(MultiVector* result) const = 0;
 
     [[nodiscard]] virtual std::unique_ptr<MultiVector> get_real_generic_impl()
         const = 0;
 
-    virtual void get_real_impl(MultiVector* result) const = 0;
+    virtual void get_real_generic_impl(MultiVector* result) const = 0;
 
     [[nodiscard]] virtual std::unique_ptr<MultiVector> get_imag_generic_impl()
         const = 0;
 
-    virtual void get_imag_impl(MultiVector* result) const = 0;
+    virtual void get_imag_generic_impl(MultiVector* result) const = 0;
 
     virtual void fill_impl(any_value_t value) = 0;
 
@@ -342,6 +342,8 @@ public:
     void compute_absolute(ptr_param<absolute_type> output) const;
 
     [[nodiscard]] std::unique_ptr<complex_type> make_complex() const;
+
+    void make_complex(ptr_param<complex_type> output) const;
 
     [[nodiscard]] std::unique_ptr<real_type> get_real() const;
 
@@ -504,20 +506,22 @@ private:
     [[nodiscard]] std::unique_ptr<MultiVector> compute_absolute_generic_impl()
         const final;
 
+    void compute_absolute_generic_impl(MultiVector* result) const final;
+
     [[nodiscard]] std::unique_ptr<MultiVector> make_complex_generic_impl()
         const final;
+
+    void make_complex_generic_impl(MultiVector* result) const final;
 
     [[nodiscard]] std::unique_ptr<MultiVector> get_real_generic_impl()
         const final;
 
+    void get_real_generic_impl(MultiVector* result) const final;
+
     [[nodiscard]] std::unique_ptr<MultiVector> get_imag_generic_impl()
         const final;
 
-    virtual void make_complex_generic_impl(MultiVector* result) const final;
-
-    void get_real_impl(MultiVector* result) const final;
-
-    void get_imag_impl(MultiVector* result) const final;
+    void get_imag_generic_impl(MultiVector* result) const final;
 
     void add_scaled_impl(any_const_dense_t alpha, const MultiVector* b) final;
 
@@ -669,6 +673,13 @@ EnableMultiVector<ConcreteType>::make_complex() const
     return this->make_complex_impl();
 }
 
+template <typename ConcreteType>
+void EnableMultiVector<ConcreteType>::make_complex(
+    ptr_param<complex_type> output) const
+{
+    this->make_complex_impl(output.get());
+}
+
 
 template <typename ConcreteType>
 std::unique_ptr<typename EnableMultiVector<ConcreteType>::real_type>
@@ -783,10 +794,25 @@ EnableMultiVector<ConcreteType>::compute_absolute_generic_impl() const
 
 
 template <typename ConcreteType>
+void EnableMultiVector<ConcreteType>::compute_absolute_generic_impl(
+    MultiVector* result) const
+{
+    this->compute_absolute_impl(as<absolute_type>(result));
+}
+
+template <typename ConcreteType>
 std::unique_ptr<MultiVector>
 EnableMultiVector<ConcreteType>::make_complex_generic_impl() const
 {
     return this->make_complex_impl();
+}
+
+
+template <typename ConcreteType>
+void EnableMultiVector<ConcreteType>::make_complex_generic_impl(
+    MultiVector* result) const
+{
+    this->make_complex_impl(as<complex_type>(result));
 }
 
 
@@ -799,6 +825,14 @@ EnableMultiVector<ConcreteType>::get_real_generic_impl() const
 
 
 template <typename ConcreteType>
+void EnableMultiVector<ConcreteType>::get_real_generic_impl(
+    MultiVector* result) const
+{
+    this->get_real_impl(as<absolute_type>(result));
+}
+
+
+template <typename ConcreteType>
 std::unique_ptr<MultiVector>
 EnableMultiVector<ConcreteType>::get_imag_generic_impl() const
 {
@@ -807,24 +841,10 @@ EnableMultiVector<ConcreteType>::get_imag_generic_impl() const
 
 
 template <typename ConcreteType>
-void EnableMultiVector<ConcreteType>::make_complex_generic_impl(
+void EnableMultiVector<ConcreteType>::get_imag_generic_impl(
     MultiVector* result) const
 {
-    this->make_complex_impl(as<ConcreteType>(result));
-}
-
-
-template <typename ConcreteType>
-void EnableMultiVector<ConcreteType>::get_real_impl(MultiVector* result) const
-{
-    this->get_real_impl(as<ConcreteType>(result));
-}
-
-
-template <typename ConcreteType>
-void EnableMultiVector<ConcreteType>::get_imag_impl(MultiVector* result) const
-{
-    this->get_imag_impl(as<ConcreteType>(result));
+    this->get_imag_impl(as<absolute_type>(result));
 }
 
 

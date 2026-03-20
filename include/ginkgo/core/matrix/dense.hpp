@@ -1504,8 +1504,6 @@ protected:
     void compute_norm1_impl(absolute_type* result,
                             array<char>& tmp) const override;
 
-    [[nodiscard]] auto get_stride_impl() const -> size_type override;
-
 private:
     size_type stride_;
     array<value_type> values_;

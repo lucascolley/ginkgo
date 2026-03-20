@@ -54,6 +54,11 @@ std::unique_ptr<MultiVector> MultiVector::compute_absolute() const
     return this->compute_absolute_generic_impl();
 }
 
+void MultiVector::compute_absolute(ptr_param<MultiVector> output) const
+{
+    this->compute_absolute_generic_impl(output.get());
+}
+
 
 void MultiVector::compute_absolute_inplace()
 {

@@ -345,7 +345,11 @@ public:
 
     [[nodiscard]] std::unique_ptr<real_type> get_real() const;
 
+    void get_real(ptr_param<real_type> output) const;
+
     [[nodiscard]] std::unique_ptr<real_type> get_imag() const;
+
+    void get_imag(ptr_param<real_type> output) const;
 
 protected:
     EnableMultiVector(std::shared_ptr<const Executor> exec, dim<2> size = {},
@@ -675,10 +679,26 @@ EnableMultiVector<ConcreteType>::get_real() const
 
 
 template <typename ConcreteType>
+void EnableMultiVector<ConcreteType>::get_real(
+    ptr_param<real_type> output) const
+{
+    this->get_real_impl(output.get());
+}
+
+
+template <typename ConcreteType>
 std::unique_ptr<typename EnableMultiVector<ConcreteType>::real_type>
 EnableMultiVector<ConcreteType>::get_imag() const
 {
     return this->get_imag_impl();
+}
+
+
+template <typename ConcreteType>
+void EnableMultiVector<ConcreteType>::get_imag(
+    ptr_param<real_type> output) const
+{
+    this->get_imag_impl(output.get());
 }
 
 

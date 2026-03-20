@@ -427,13 +427,6 @@ auto Vector<ValueType>::get_const_local_device_view() const ->
 
 
 template <typename ValueType>
-auto Vector<ValueType>::get_stride_impl() const -> size_type
-{
-    return local_.get_stride();
-}
-
-
-template <typename ValueType>
 std::unique_ptr<Vector<ValueType>> Vector<ValueType>::create_with_config_of(
     ptr_param<const Vector> other)
 {

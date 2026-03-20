@@ -255,9 +255,6 @@ auto MultiVector::as_precision(precision p) const
 }
 
 
-size_type MultiVector::get_stride() const noexcept { return get_stride_impl(); }
-
-
 template <typename ValueType>
 MultiVector::device_view<ValueType> MultiVector::get_local_device_view()
 {

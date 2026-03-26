@@ -625,12 +625,13 @@ public:
         std::unique_ptr<const local_vector_type> local_vector);
 
     template <typename OtherValueType>
-    [[nodiscard]] auto as_precision()
-        -> gko::detail::temporary_conversion<Vector<OtherValueType>>;
+    [[nodiscard]] gko::detail::temporary_conversion<Vector<OtherValueType>>
+    as_precision();
 
     template <typename OtherValueType>
-    [[nodiscard]] auto as_precision() const
-        -> gko::detail::temporary_conversion<const Vector<OtherValueType>>;
+    [[nodiscard]] gko::detail::temporary_conversion<
+        const Vector<OtherValueType>>
+    as_precision() const;
 
 protected:
     Vector(std::shared_ptr<const Executor> exec, mpi::communicator comm,

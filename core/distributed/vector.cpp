@@ -164,8 +164,8 @@ std::unique_ptr<const Vector<ValueType>> Vector<ValueType>::create_const(
 
 template <typename ValueType>
 template <typename OtherValueType>
-auto Vector<ValueType>::as_precision()
-    -> gko::detail::temporary_conversion<Vector<OtherValueType>>
+gko::detail::temporary_conversion<Vector<OtherValueType>>
+Vector<ValueType>::as_precision()
 {
     return gko::detail::temporary_conversion<Vector<OtherValueType>>::create(
         this);
@@ -182,9 +182,8 @@ GKO_INSTANTIATE_FOR_EACH_VALUE_TYPE(GKO_DECLARE_VECTOR_AS_PRECISION_same);
 
 template <typename ValueType>
 template <typename OtherValueType>
-auto Vector<ValueType>::as_precision() const
-    -> gko::detail::temporary_conversion<const Vector<OtherValueType>>
-
+gko::detail::temporary_conversion<const Vector<OtherValueType>>
+Vector<ValueType>::as_precision() const
 {
     return gko::detail::temporary_conversion<
         const Vector<OtherValueType>>::create(this);

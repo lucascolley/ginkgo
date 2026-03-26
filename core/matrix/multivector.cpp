@@ -241,15 +241,14 @@ std::unique_ptr<MultiVector> MultiVector::create_subview(local_span rows,
 }
 
 
-auto MultiVector::as_precision(precision p)
-    -> detail::temporary_conversion2<MultiVector>
+detail::temporary_conversion<MultiVector> MultiVector::as_precision(precision p)
 {
     return this->as_precision_impl(p);
 }
 
 
-auto MultiVector::as_precision(precision p) const
-    -> detail::temporary_conversion2<const MultiVector>
+detail::temporary_conversion<const MultiVector> MultiVector::as_precision(
+    precision p) const
 {
     return this->as_precision_impl(p);
 }

@@ -162,11 +162,11 @@ public:
     [[nodiscard]] device_view<const ValueType> get_const_local_device_view()
         const;
 
-    [[nodiscard]] auto as_precision(precision p)
-        -> gko::detail::temporary_conversion<MultiVector>;
+    [[nodiscard]] gko::detail::temporary_conversion<MultiVector> as_precision(
+        precision p);
 
-    [[nodiscard]] auto as_precision(precision p) const
-        -> gko::detail::temporary_conversion<const MultiVector>;
+    [[nodiscard]] gko::detail::temporary_conversion<const MultiVector>
+    as_precision(precision p) const;
 
 protected:
     explicit MultiVector(std::shared_ptr<const Executor> exec,
@@ -287,11 +287,11 @@ protected:
         device_view<const float>, device_view<const std::complex<float>>,
         device_view<const double>, device_view<const std::complex<double>>> = 0;
 
-    [[nodiscard]] virtual auto as_precision_impl(precision p)
-        -> gko::detail::temporary_conversion<MultiVector> = 0;
+    [[nodiscard]] virtual gko::detail::temporary_conversion<MultiVector>
+    as_precision_impl(precision p) = 0;
 
-    [[nodiscard]] virtual auto as_precision_impl(precision p) const
-        -> gko::detail::temporary_conversion<const MultiVector> = 0;
+    [[nodiscard]] virtual gko::detail::temporary_conversion<const MultiVector>
+    as_precision_impl(precision p) const = 0;
 };
 
 
@@ -440,11 +440,11 @@ protected:
     virtual void compute_norm1_impl(absolute_type* result,
                                     array<char>& tmp) const = 0;
 
-    [[nodiscard]] auto as_precision_impl(precision p)
-        -> gko::detail::temporary_conversion<MultiVector> override;
+    [[nodiscard]] gko::detail::temporary_conversion<MultiVector>
+    as_precision_impl(precision p) override;
 
-    [[nodiscard]] auto as_precision_impl(precision p) const
-        -> gko::detail::temporary_conversion<const MultiVector> override;
+    [[nodiscard]] gko::detail::temporary_conversion<const MultiVector>
+    as_precision_impl(precision p) const override;
 
     [[nodiscard]] auto get_local_device_view_generic_impl() -> std::variant<
 #if GINKGO_ENABLE_HALF
@@ -949,8 +949,8 @@ void EnableMultiVector<ConcreteType>::compute_norm1_impl(MultiVector* result,
 
 
 template <typename ConcreteType>
-auto EnableMultiVector<ConcreteType>::as_precision_impl(precision p)
-    -> gko::detail::temporary_conversion<MultiVector>
+gko::detail::temporary_conversion<MultiVector>
+EnableMultiVector<ConcreteType>::as_precision_impl(precision p)
 {
     return std::visit(
         [this](auto v) -> gko::detail::temporary_conversion<MultiVector> {
@@ -969,8 +969,8 @@ auto EnableMultiVector<ConcreteType>::as_precision_impl(precision p)
 
 
 template <typename ConcreteType>
-auto EnableMultiVector<ConcreteType>::as_precision_impl(precision p) const
-    -> gko::detail::temporary_conversion<const MultiVector>
+gko::detail::temporary_conversion<const MultiVector>
+EnableMultiVector<ConcreteType>::as_precision_impl(precision p) const
 {
     return std::visit(
         [this](auto v) -> gko::detail::temporary_conversion<const MultiVector> {

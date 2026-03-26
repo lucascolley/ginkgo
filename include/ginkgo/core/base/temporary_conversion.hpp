@@ -321,10 +321,6 @@ private:
 };
 
 
-template <typename T>
-using temporary_conversion2 = temporary_conversion<T>;
-
-
 }  // namespace detail
 }  // namespace gko
 

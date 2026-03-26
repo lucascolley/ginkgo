@@ -1633,8 +1633,8 @@ auto Dense<ValueType>::get_const_local_device_view() const
 
 template <typename ValueType>
 template <typename OtherValueType>
-auto Dense<ValueType>::as_precision()
-    -> gko::detail::temporary_conversion<Dense<OtherValueType>>
+gko::detail::temporary_conversion<Dense<OtherValueType>>
+Dense<ValueType>::as_precision()
 {
     return gko::detail::temporary_conversion<Dense<OtherValueType>>::create(
         this);
@@ -1651,8 +1651,8 @@ GKO_INSTANTIATE_FOR_EACH_VALUE_TYPE(GKO_DECLARE_DENSE_AS_PRECISION_same);
 
 template <typename ValueType>
 template <typename OtherValueType>
-auto Dense<ValueType>::as_precision() const
-    -> gko::detail::temporary_conversion<const Dense<OtherValueType>>
+gko::detail::temporary_conversion<const Dense<OtherValueType>>
+Dense<ValueType>::as_precision() const
 {
     return gko::detail::temporary_conversion<
         const Dense<OtherValueType>>::create(this);

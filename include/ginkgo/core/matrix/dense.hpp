@@ -1115,12 +1115,12 @@ public:
         -> MultiVector::device_view<const value_type>;
 
     template <typename OtherValueType>
-    [[nodiscard]] auto as_precision()
-        -> gko::detail::temporary_conversion<Dense<OtherValueType>>;
+    [[nodiscard]] gko::detail::temporary_conversion<Dense<OtherValueType>>
+    as_precision();
 
     template <typename OtherValueType>
-    [[nodiscard]] auto as_precision() const
-        -> gko::detail::temporary_conversion<const Dense<OtherValueType>>;
+    [[nodiscard]] gko::detail::temporary_conversion<const Dense<OtherValueType>>
+    as_precision() const;
 
     /**
      * Creates an uninitialized Dense matrix of the specified size.

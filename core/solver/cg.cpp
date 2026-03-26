@@ -61,10 +61,11 @@ void Cg<ValueType>::apply_mv(ptr_param<const matrix::MultiVector> b,
     auto exec = this->get_executor();
     this->setup_workspace();
 
-    GKO_SOLVER_VECTOR(r, dense_b);
-    GKO_SOLVER_VECTOR(z, dense_b);
-    GKO_SOLVER_VECTOR(p, dense_b);
-    GKO_SOLVER_VECTOR(q, dense_b);
+    // Todo fix workspace handling
+    auto r = matrix::MultiVector::create_with_config_of(dense_b);
+    auto z = matrix::MultiVector::create_with_config_of(dense_b);
+    auto p = matrix::MultiVector::create_with_config_of(dense_b);
+    auto q = matrix::MultiVector::create_with_config_of(dense_b);
 
     GKO_SOLVER_SCALAR(beta, dense_b);
     GKO_SOLVER_SCALAR(prev_rho, dense_b);
@@ -92,7 +93,8 @@ void Cg<ValueType>::apply_mv(ptr_param<const matrix::MultiVector> b,
     this->get_system_matrix()->apply(neg_one_op, dense_x, one_op, r);
     auto stop_criterion = this->get_stop_criterion_factory()->generate(
         this->get_system_matrix(),
-        std::shared_ptr<const LinOp>(dense_b, [](const LinOp*) {}), dense_x, r);
+        std::shared_ptr<const LinOp>(dense_b, [](const LinOp*) {}), nullptr,
+        nullptr);
 
     int iter = -1;
     /* Memory movement summary:
@@ -114,12 +116,12 @@ void Cg<ValueType>::apply_mv(ptr_param<const matrix::MultiVector> b,
         bool all_stopped =
             stop_criterion->update()
                 .num_iterations(iter)
-                .residual(r)
+                .residual(nullptr)
                 .implicit_sq_residual_norm(rho)
-                .solution(dense_x)
+                .solution(nullptr)
                 .check(RelativeStoppingId, true, &stop_status, &one_changed);
         this->template log<log::Logger::iteration_complete>(
-            this, dense_b, dense_x, iter, r, nullptr, rho, &stop_status,
+            this, nullptr, nullptr, iter, nullptr, nullptr, rho, &stop_status,
             all_stopped);
         if (all_stopped) {
             break;

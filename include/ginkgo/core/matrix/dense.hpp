@@ -1473,6 +1473,8 @@ protected:
 
     [[nodiscard]] std::unique_ptr<real_type> get_imag_impl() const override;
 
+    void compute_absolute_impl(absolute_type* result) const override;
+
     void make_complex_impl(complex_type* result) const override;
 
     void get_real_impl(real_type* result) const override;
@@ -1502,6 +1504,11 @@ protected:
 
     void compute_norm1_impl(absolute_type* result,
                             array<char>& tmp) const override;
+
+    void compute_squared_norm2_impl(absolute_type* result) const override;
+
+    void compute_squared_norm2_impl(absolute_type* result,
+                                    array<char>& tmp) const override;
 
 private:
     size_type stride_;

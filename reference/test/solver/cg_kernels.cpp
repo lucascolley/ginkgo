@@ -73,8 +73,8 @@ protected:
         small_prev_rho = Mtx::create(exec, small_scalar_size);
         small_rho = Mtx::create(exec, small_scalar_size);
         small_beta = Mtx::create(exec, small_scalar_size);
-        small_zero->fill(0);
-        small_one->fill(1);
+        small_zero->fill(0.0);
+        small_one->fill(1.0);
         small_r = small_zero->clone();
         small_z = small_zero->clone();
         small_p = small_zero->clone();
@@ -112,13 +112,13 @@ TYPED_TEST_SUITE(Cg, gko::test::ValueTypes, TypenameNameGenerator);
 
 TYPED_TEST(Cg, KernelInitialize)
 {
-    this->small_b->fill(2);
-    this->small_r->fill(0);
-    this->small_z->fill(1);
-    this->small_p->fill(1);
-    this->small_q->fill(1);
-    this->small_prev_rho->fill(0);
-    this->small_rho->fill(1);
+    this->small_b->fill(2.0);
+    this->small_r->fill(0.0);
+    this->small_z->fill(1.0);
+    this->small_p->fill(1.0);
+    this->small_q->fill(1.0);
+    this->small_prev_rho->fill(0.0);
+    this->small_rho->fill(1.0);
     std::fill_n(this->small_stop.get_data(), this->small_stop.get_size(),
                 this->stopped);
 
@@ -142,8 +142,8 @@ TYPED_TEST(Cg, KernelInitialize)
 
 TYPED_TEST(Cg, KernelStep1)
 {
-    this->small_p->fill(3);
-    this->small_z->fill(-2);
+    this->small_p->fill(3.0);
+    this->small_z->fill(-2.0);
     this->small_rho->at(0) = 2;
     this->small_rho->at(1) = 3;
     this->small_prev_rho->at(0) = 8;
@@ -162,10 +162,10 @@ TYPED_TEST(Cg, KernelStep1)
 
 TYPED_TEST(Cg, KernelStep1DivByZero)
 {
-    this->small_p->fill(3);
-    this->small_z->fill(-2);
-    this->small_rho->fill(1);
-    this->small_prev_rho->fill(0);
+    this->small_p->fill(3.0);
+    this->small_z->fill(-2.0);
+    this->small_rho->fill(1.0);
+    this->small_prev_rho->fill(0.0);
 
     gko::kernels::reference::cg::step_1(
         this->exec, this->small_p->get_device_view(),
@@ -179,10 +179,10 @@ TYPED_TEST(Cg, KernelStep1DivByZero)
 
 TYPED_TEST(Cg, KernelStep2)
 {
-    this->small_x->fill(-2);
-    this->small_p->fill(3);
-    this->small_r->fill(4);
-    this->small_q->fill(-5);
+    this->small_x->fill(-2.0);
+    this->small_p->fill(3.0);
+    this->small_r->fill(4.0);
+    this->small_q->fill(-5.0);
     this->small_rho->at(0) = 2;
     this->small_rho->at(1) = 3;
     this->small_beta->at(0) = 8;
@@ -204,12 +204,12 @@ TYPED_TEST(Cg, KernelStep2)
 
 TYPED_TEST(Cg, KernelStep2DivByZero)
 {
-    this->small_x->fill(-2);
-    this->small_p->fill(3);
-    this->small_r->fill(4);
-    this->small_q->fill(-5);
-    this->small_rho->fill(1);
-    this->small_beta->fill(0);
+    this->small_x->fill(-2.0);
+    this->small_p->fill(3.0);
+    this->small_r->fill(4.0);
+    this->small_q->fill(-5.0);
+    this->small_rho->fill(1.0);
+    this->small_beta->fill(0.0);
 
     gko::kernels::reference::cg::step_2(
         this->exec, this->small_x->get_device_view(),

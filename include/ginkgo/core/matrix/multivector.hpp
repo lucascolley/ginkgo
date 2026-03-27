@@ -106,6 +106,7 @@ public:
 
     void fill(any_value_t value);
 
+    // Todo figure out real * complex, since this has a special dense kernel
     void scale(any_const_dense_t alpha);
 
     void inv_scale(any_const_dense_t alpha);
@@ -114,6 +115,7 @@ public:
 
     void sub_scaled(any_const_dense_t alpha, ptr_param<const MultiVector> b);
 
+    // @todo: the result can only be one of Dense<...>
     void compute_dot(ptr_param<const MultiVector> b,
                      ptr_param<MultiVector> result) const;
 
@@ -302,6 +304,7 @@ class EnableMultiVector
       public EnablePolymorphicAssignment<ConcreteType> {
 public:
     using value_type = get_value_type_t<ConcreteType>;
+    using absolute_value_type = remove_complex<value_type>;
     using absolute_type = remove_complex<ConcreteType>;
     using real_type = absolute_type;
     using complex_type = to_complex<ConcreteType>;
